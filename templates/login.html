@@ -1,0 +1,341 @@
+{% extends "base.html" %}
+
+{% block title %}Login - DeepFake Detection{% endblock %}
+
+{% block additional_css %}
+<style>
+    .login-section {
+        min-height: calc(100vh - 60px);
+        display: flex;
+        align-items: center;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        padding: 2rem 0;
+    }
+
+    .login-card {
+        background: white;
+        border-radius: 1rem;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .login-header {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+        padding: 2rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .login-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+        opacity: 0.5;
+    }
+
+    .login-header-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .login-icon {
+        width: 80px;
+        height: 80px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        font-size: 2rem;
+    }
+
+    .login-form {
+        padding: 2rem;
+    }
+
+    .form-floating {
+        margin-bottom: 1rem;
+    }
+
+    .form-floating > .form-control {
+        padding: 1rem 0.75rem;
+    }
+
+    .form-floating > label {
+        padding: 1rem 0.75rem;
+    }
+
+    .btn-login {
+        background: var(--primary-color);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        border: none;
+        width: 100%;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .btn-login:hover {
+        background: var(--secondary-color);
+        transform: translateY(-2px);
+    }
+
+    .divider {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        margin: 1.5rem 0;
+    }
+
+    .divider::before,
+    .divider::after {
+        content: '';
+        flex: 1;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    .divider span {
+        padding: 0 1rem;
+        color: #6c757d;
+        font-size: 0.875rem;
+    }
+
+    .btn-google {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: white;
+        color: #757575;
+        border: 1px solid #ddd;
+        padding: 12px 24px;
+        border-radius: 4px;
+        font-weight: 500;
+        width: 100%;
+        transition: all 0.3s ease;
+    }
+
+    .btn-google:hover {
+        background: #f8f9fa;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .btn-google img {
+        width: 18px;
+        height: 18px;
+    }
+
+    #error-message {
+        display: none;
+        color: #dc3545;
+        margin-top: 1rem;
+        text-align: center;
+    }
+
+    .alert {
+        margin-bottom: 1rem;
+    }
+
+    .register-link {
+        text-align: center;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #dee2e6;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="login-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="login-card">
+                    <div class="login-header">
+                        <div class="login-header-content">
+                            <div class="login-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h2 class="mb-2">Welcome Back!</h2>
+                            <p class="mb-0">Sign in to continue to DeepFake Detection</p>
+                        </div>
+                    </div>
+                    <div class="login-form">
+                        {% with messages = get_flashed_messages(with_categories=true) %}
+                            {% if messages %}
+                                {% for category, message in messages %}
+                                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                                        {{ message }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                        {% endwith %}
+                        
+                        <div id="error-message" class="alert alert-danger"></div>
+                        
+                        <form id="loginForm" onsubmit="return handleLogin(event)">
+                            <div class="form-floating">
+                                <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+                                <label for="email">Email address</label>
+                            </div>
+                            <div class="form-floating">
+                                <input type="password" class="form-control" id="password" placeholder="Password" required>
+                                <label for="password">Password</label>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="rememberMe">
+                                    <label class="form-check-label" for="rememberMe">
+                                        Remember me
+                                    </label>
+                                </div>
+                                <a href="#" class="text-decoration-none">Forgot password?</a>
+                            </div>
+                            <button type="submit" class="btn btn-login">
+                                <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                            </button>
+                        </form>
+
+                        <div class="divider">
+                            <span>OR</span>
+                        </div>
+
+                        <button type="button" class="btn-google" id="googleSignIn">
+                            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                            Continue with Google
+                        </button>
+
+                        <div class="register-link">
+                            <p class="mb-0">Don't have an account? <a href="{{ url_for('register_page') }}" class="text-decoration-none">Create one</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module">
+    import { signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword, setPersistence, browserLocalPersistence, browserSessionPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    // Get the global auth instance
+    const auth = window.firebaseAuth;
+    const provider = new GoogleAuthProvider();
+
+    // Check authentication state
+    onAuthStateChanged(auth, (user) => {
+        // Only redirect if explicitly logged in through the login form
+        if (user && window.location.pathname === '/login' && !document.getElementById('loginForm').classList.contains('logging-in')) {
+            // Check if this is a fresh login or a page refresh
+            const isFreshLogin = sessionStorage.getItem('freshLogin') === 'true';
+            if (isFreshLogin) {
+                sessionStorage.removeItem('freshLogin');
+                window.location.href = '/';
+            }
+        }
+    });
+
+    // Handle email/password login
+    window.handleLogin = async function(event) {
+        event.preventDefault();
+        const loginForm = document.getElementById('loginForm');
+        loginForm.classList.add('logging-in');
+        
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const rememberMe = document.getElementById('rememberMe').checked;
+        const errorMessage = document.getElementById('error-message');
+
+        try {
+            // Set persistence based on remember me checkbox
+            await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
+            
+            const userCredential = await signInWithEmailAndPassword(auth, email, password);
+            const idToken = await userCredential.user.getIdToken();
+            
+            // Mark this as a fresh login
+            sessionStorage.setItem('freshLogin', 'true');
+            
+            // Send token to backend
+            const response = await fetch('/api/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ idToken })
+            });
+
+            const data = await response.json();
+            if (data.success) {
+                window.location.href = data.redirect;
+            } else {
+                errorMessage.textContent = data.error || 'Login failed';
+                errorMessage.style.display = 'block';
+                loginForm.classList.remove('logging-in');
+                sessionStorage.removeItem('freshLogin');
+            }
+        } catch (error) {
+            console.error('Login error:', error);
+            errorMessage.textContent = error.message;
+            errorMessage.style.display = 'block';
+            loginForm.classList.remove('logging-in');
+            sessionStorage.removeItem('freshLogin');
+        }
+    };
+
+    // Handle Google Sign In
+    document.getElementById('googleSignIn').addEventListener('click', async () => {
+        const loginForm = document.getElementById('loginForm');
+        loginForm.classList.add('logging-in');
+        
+        try {
+            const rememberMe = document.getElementById('rememberMe').checked;
+            await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
+            
+            const result = await signInWithPopup(auth, provider);
+            const idToken = await result.user.getIdToken();
+            
+            // Mark this as a fresh login
+            sessionStorage.setItem('freshLogin', 'true');
+            
+            // Send token to backend
+            const response = await fetch('/api/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ idToken })
+            });
+
+            const data = await response.json();
+            if (data.success) {
+                window.location.href = data.redirect;
+            } else {
+                const errorMessage = document.getElementById('error-message');
+                errorMessage.textContent = data.error || 'Login failed';
+                errorMessage.style.display = 'block';
+                loginForm.classList.remove('logging-in');
+                sessionStorage.removeItem('freshLogin');
+            }
+        } catch (error) {
+            console.error('Google sign-in error:', error);
+            const errorMessage = document.getElementById('error-message');
+            errorMessage.textContent = error.message;
+            errorMessage.style.display = 'block';
+            loginForm.classList.remove('logging-in');
+            sessionStorage.removeItem('freshLogin');
+        }
+    });
+</script>
+{% endblock %} 

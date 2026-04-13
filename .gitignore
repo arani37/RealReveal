@@ -1,0 +1,7 @@
+.env
+firebase-credentials.json
+firebase-adminsdk.json
+.idea/
+__pycache__/
+*.pyc
+uploads/

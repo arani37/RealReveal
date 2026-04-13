@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Details - DeepFake Detection{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category if category != 'error' else 'danger' }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="mb-0">Analysis Details</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h5>Video Information</h5>
+                            <p><strong>File Name:</strong> {{ analysis.video_name }}</p>
+                            <p><strong>Upload Date:</strong> {{ analysis.created_at }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Analysis Results</h5>
+                            <p>
+                                <strong>Result:</strong>
+                                <span class="badge {% if analysis.result == 'REAL' %}bg-success{% else %}bg-danger{% endif %}">
+                                    {{ analysis.result }}
+                                </span>
+                            </p>
+                            <p>
+                                <strong>Confidence:</strong>
+                                <div class="progress">
+                                    <div class="progress-bar {% if analysis.result == 'REAL' %}bg-success{% else %}bg-danger{% endif %}"
+                                         role="progressbar"
+                                         style="width: {{ analysis.confidence_percentage }}"
+                                         aria-valuenow="{{ analysis.confidence * 100 }}"
+                                         aria-valuemin="0"
+                                         aria-valuemax="100">
+                                        {{ analysis.confidence_percentage }}
+                                    </div>
+                                </div>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <a href="{{ url_for('history') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to History
+                        </a>
+                        <button class="btn btn-danger delete-analysis" data-id="{{ analysis._id }}">
+                            <i class="fas fa-trash"></i> Delete Analysis
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const deleteButton = document.querySelector('.delete-analysis');
+    if (deleteButton) {
+        deleteButton.addEventListener('click', async function() {
+            if (confirm('Are you sure you want to delete this analysis?')) {
+                const analysisId = this.dataset.id;
+                try {
+                    const response = await fetch(`/analysis/${analysisId}`, {
+                        method: 'DELETE'
+                    });
+                    
+                    if (response.ok) {
+                        window.location.href = "{{ url_for('history') }}";
+                    } else {
+                        const data = await response.json();
+                        alert(data.error || 'Failed to delete analysis');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('An error occurred while deleting the analysis');
+                }
+            }
+        });
+    }
+});
+</script>
+{% endblock %} 

@@ -1,0 +1,284 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis History - DeepFake Detection{% endblock %}
+
+{% block additional_css %}
+<style>
+    .history-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .history-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .history-title {
+        margin: 0;
+    }
+
+    .history-filters {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .history-table {
+        background-color: #fff;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+
+    .history-table th {
+        background-color: #f8f9fa;
+        border-bottom: 2px solid var(--border-color);
+        padding: 1rem;
+        font-weight: 600;
+    }
+
+    .history-table td {
+        padding: 1rem;
+        vertical-align: middle;
+    }
+
+    .history-table tr:not(:last-child) td {
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .video-thumbnail {
+        width: 120px;
+        height: 67.5px;
+        object-fit: cover;
+        border-radius: 0.5rem;
+    }
+
+    .result-badge {
+        padding: 0.5rem 1rem;
+        border-radius: 2rem;
+        font-weight: 600;
+        font-size: 0.875rem;
+    }
+
+    .result-badge.fake {
+        background-color: #dc3545;
+        color: #fff;
+    }
+
+    .result-badge.real {
+        background-color: #28a745;
+        color: #fff;
+    }
+
+    .confidence-bar {
+        width: 100px;
+        height: 0.5rem;
+        background-color: #e9ecef;
+        border-radius: 0.25rem;
+        overflow: hidden;
+    }
+
+    .confidence-fill {
+        height: 100%;
+        background-color: var(--primary-color);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 3rem;
+        background-color: #fff;
+        border-radius: 1rem;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+
+    .empty-state-icon {
+        font-size: 3rem;
+        color: #6c757d;
+        margin-bottom: 1rem;
+    }
+
+    .empty-state-text {
+        color: #6c757d;
+        margin-bottom: 1rem;
+    }
+
+    .pagination {
+        margin-top: 2rem;
+        justify-content: center;
+    }
+
+    .page-link {
+        color: var(--primary-color);
+        border-color: var(--border-color);
+    }
+
+    .page-link:hover {
+        color: var(--primary-color);
+        background-color: #f8f9fa;
+        border-color: var(--border-color);
+    }
+
+    .page-item.active .page-link {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+    }
+
+    .alert {
+        margin-bottom: 1rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h2 class="mb-0">Analysis History</h2>
+                    <div class="filters">
+                        <select id="resultFilter" class="form-select me-2">
+                            <option value="all" {% if result_filter == 'all' %}selected{% endif %}>All Results</option>
+                            <option value="real" {% if result_filter == 'real' %}selected{% endif %}>Real</option>
+                            <option value="fake" {% if result_filter == 'fake' %}selected{% endif %}>Fake</option>
+                        </select>
+                        <select id="dateFilter" class="form-select">
+                            <option value="all" {% if date_filter == 'all' %}selected{% endif %}>All Time</option>
+                            <option value="today" {% if date_filter == 'today' %}selected{% endif %}>Today</option>
+                            <option value="week" {% if date_filter == 'week' %}selected{% endif %}>This Week</option>
+                            <option value="month" {% if date_filter == 'month' %}selected{% endif %}>This Month</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card-body">
+                    {% if analyses %}
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Video</th>
+                                    <th>Date</th>
+                                    <th>Result</th>
+                                    <th>Confidence</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for analysis in analyses %}
+                                <tr>
+                                    <td>{{ analysis.video_name }}</td>
+                                    <td>{{ analysis.created_at }}</td>
+                                    <td>
+                                        <span class="badge {% if analysis.result == 'REAL' %}bg-success{% else %}bg-danger{% endif %}">
+                                            {{ analysis.result }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="progress">
+                                            <div class="progress-bar {% if analysis.result == 'REAL' %}bg-success{% else %}bg-danger{% endif %}"
+                                                 role="progressbar"
+                                                 style="width: {{ analysis.confidence_percentage }}"
+                                                 aria-valuenow="{{ analysis.confidence * 100 }}"
+                                                 aria-valuemin="0"
+                                                 aria-valuemax="100">
+                                                {{ analysis.confidence_percentage }}
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <a href="{{ url_for('analysis_details', analysis_id=analysis._id) }}" 
+                                           class="btn btn-sm btn-info">
+                                            <i class="fas fa-eye"></i> View
+                                        </a>
+                                        <button class="btn btn-sm btn-danger delete-analysis" 
+                                                data-id="{{ analysis._id }}">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    {% if total_pages > 1 %}
+                    <nav aria-label="Page navigation" class="mt-4">
+                        <ul class="pagination justify-content-center">
+                            {% for p in range(1, total_pages + 1) %}
+                            <li class="page-item {% if p == page %}active{% endif %}">
+                                <a class="page-link" href="{{ url_for('history', page=p, result=result_filter, date=date_filter) }}">{{ p }}</a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </nav>
+                    {% endif %}
+
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-history fa-3x mb-3 text-muted"></i>
+                        <h3>No Analysis History</h3>
+                        <p class="text-muted">Upload a video to start analyzing!</p>
+                        <a href="{{ url_for('upload') }}" class="btn btn-primary">
+                            <i class="fas fa-upload"></i> Upload Video
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Handle filters
+    const resultFilter = document.getElementById('resultFilter');
+    const dateFilter = document.getElementById('dateFilter');
+
+    function applyFilters() {
+        const result = resultFilter.value;
+        const date = dateFilter.value;
+        window.location.href = `{{ url_for('history') }}?result=${result}&date=${date}`;
+    }
+
+    resultFilter.addEventListener('change', applyFilters);
+    dateFilter.addEventListener('change', applyFilters);
+
+    // Handle delete buttons
+    document.querySelectorAll('.delete-analysis').forEach(button => {
+        button.addEventListener('click', async function() {
+            if (confirm('Are you sure you want to delete this analysis?')) {
+                const analysisId = this.dataset.id;
+                try {
+                    const response = await fetch(`/analysis/${analysisId}`, {
+                        method: 'DELETE'
+                    });
+                    
+                    if (response.ok) {
+                        // Remove the row from the table
+                        this.closest('tr').remove();
+                        
+                        // Check if there are any rows left
+                        const remainingRows = document.querySelectorAll('tbody tr');
+                        if (remainingRows.length === 0) {
+                            // Reload the page to show empty state
+                            window.location.reload();
+                        }
+                    } else {
+                        const data = await response.json();
+                        alert(data.error || 'Failed to delete analysis');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('An error occurred while deleting the analysis');
+                }
+            }
+        });
+    });
+});
+</script>
+{% endblock %} 

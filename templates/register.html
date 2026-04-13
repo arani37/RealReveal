@@ -1,0 +1,434 @@
+{% extends "base.html" %}
+
+{% block title %}Register - DeepFake Detection{% endblock %}
+
+{% block additional_css %}
+<style>
+    .register-section {
+        min-height: calc(100vh - 60px);
+        display: flex;
+        align-items: center;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        padding: 2rem 0;
+    }
+
+    .register-card {
+        background: white;
+        border-radius: 1rem;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .register-header {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+        padding: 2rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .register-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+        opacity: 0.5;
+    }
+
+    .register-header-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .register-icon {
+        width: 80px;
+        height: 80px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        font-size: 2rem;
+    }
+
+    .register-form {
+        padding: 2rem;
+    }
+
+    .form-floating {
+        margin-bottom: 1rem;
+    }
+
+    .form-floating > .form-control {
+        padding: 1rem 0.75rem;
+    }
+
+    .form-floating > label {
+        padding: 1rem 0.75rem;
+    }
+
+    .btn-register {
+        background: var(--primary-color);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        border: none;
+        width: 100%;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .btn-register:hover {
+        background: var(--secondary-color);
+        transform: translateY(-2px);
+    }
+
+    .social-register {
+        margin-top: 2rem;
+        text-align: center;
+    }
+
+    .social-register p {
+        color: #6c757d;
+        margin-bottom: 1rem;
+        position: relative;
+    }
+
+    .social-register p::before,
+    .social-register p::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        width: 30%;
+        height: 1px;
+        background: #dee2e6;
+    }
+
+    .social-register p::before {
+        left: 0;
+    }
+
+    .social-register p::after {
+        right: 0;
+    }
+
+    .social-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+    }
+
+    .social-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        transition: all 0.3s ease;
+    }
+
+    .social-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn-google {
+        background: #DB4437;
+    }
+
+    .btn-facebook {
+        background: #4267B2;
+    }
+
+    .btn-twitter {
+        background: #1DA1F2;
+    }
+
+    .login-link {
+        text-align: center;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #dee2e6;
+    }
+
+    .password-requirements {
+        font-size: 0.875rem;
+        color: #6c757d;
+        margin-top: 0.5rem;
+    }
+
+    .password-requirements ul {
+        list-style: none;
+        padding-left: 0;
+        margin-bottom: 0;
+    }
+
+    .password-requirements li {
+        margin-bottom: 0.25rem;
+    }
+
+    .password-requirements li i {
+        margin-right: 0.5rem;
+        font-size: 0.75rem;
+    }
+
+    .requirement-met {
+        color: #28a745;
+    }
+
+    .requirement-unmet {
+        color: #dc3545;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="register-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="register-card">
+                    <div class="register-header">
+                        <div class="register-header-content">
+                            <div class="register-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <h2 class="mb-2">Create Account</h2>
+                            <p class="mb-0">Join DeepFake Detection today</p>
+                        </div>
+                    </div>
+                    <div class="register-form">
+                        <form id="registerForm" onsubmit="return handleRegister(event)">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="name" placeholder="Full Name" required>
+                                <label for="name">Full Name</label>
+                            </div>
+                            <div class="form-floating">
+                                <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+                                <label for="email">Email address</label>
+                            </div>
+                            <div class="form-floating">
+                                <input type="password" class="form-control" id="password" placeholder="Password" required>
+                                <label for="password">Password</label>
+                            </div>
+                            <div class="password-requirements">
+                                <ul>
+                                    <li id="length"><i class="fas fa-circle"></i> At least 8 characters</li>
+                                    <li id="uppercase"><i class="fas fa-circle"></i> One uppercase letter</li>
+                                    <li id="lowercase"><i class="fas fa-circle"></i> One lowercase letter</li>
+                                    <li id="number"><i class="fas fa-circle"></i> One number</li>
+                                    <li id="special"><i class="fas fa-circle"></i> One special character</li>
+                                </ul>
+                            </div>
+                            <div class="form-floating">
+                                <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm Password" required>
+                                <label for="confirmPassword">Confirm Password</label>
+                            </div>
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="terms" required>
+                                <label class="form-check-label" for="terms">
+                                    I agree to the <a href="#" class="text-decoration-none">Terms of Service</a> and <a href="#" class="text-decoration-none">Privacy Policy</a>
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-register">
+                                <i class="fas fa-user-plus me-2"></i>Create Account
+                            </button>
+                        </form>
+
+                        <div class="social-register">
+                            <p>Or sign up with</p>
+                            <div class="social-buttons">
+                                <button type="button" class="social-btn btn-google" id="googleSignIn">
+                                    <i class="fab fa-google"></i>
+                                </button>
+                                <a href="#" class="social-btn btn-facebook">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="social-btn btn-twitter">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="login-link">
+                            <p class="mb-0">Already have an account? <a href="{{ url_for('login_page') }}" class="text-decoration-none">Sign in</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Initialize Firebase Auth
+    const auth = firebase.auth();
+    const googleProvider = new firebase.auth.GoogleAuthProvider();
+
+    // Configure Google Sign-In
+    googleProvider.setCustomParameters({
+        prompt: 'select_account'
+    });
+
+    // Handle Google Sign-In
+    async function handleGoogleSignIn() {
+        try {
+            const result = await auth.signInWithPopup(googleProvider);
+            const user = result.user;
+            const idToken = await user.getIdToken();
+            
+            // Send the token to your backend
+            const response = await fetch('/api/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ 
+                    idToken,
+                    name: user.displayName
+                }),
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                window.location.href = data.redirect;
+            } else {
+                alert(data.error || 'Registration failed');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert(error.message);
+        }
+    }
+
+    // Add event listener to the Google Sign-In button
+    document.getElementById('googleSignIn').addEventListener('click', function(e) {
+        e.preventDefault();
+        handleGoogleSignIn();
+    });
+
+    // Password validation
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirmPassword');
+    const requirements = {
+        length: document.getElementById('length'),
+        uppercase: document.getElementById('uppercase'),
+        lowercase: document.getElementById('lowercase'),
+        number: document.getElementById('number'),
+        special: document.getElementById('special')
+    };
+
+    password.addEventListener('input', function() {
+        const value = this.value;
+        
+        // Check length
+        if (value.length >= 8) {
+            requirements.length.classList.add('requirement-met');
+            requirements.length.querySelector('i').classList.replace('fa-circle', 'fa-check-circle');
+        } else {
+            requirements.length.classList.remove('requirement-met');
+            requirements.length.querySelector('i').classList.replace('fa-check-circle', 'fa-circle');
+        }
+
+        // Check uppercase
+        if (/[A-Z]/.test(value)) {
+            requirements.uppercase.classList.add('requirement-met');
+            requirements.uppercase.querySelector('i').classList.replace('fa-circle', 'fa-check-circle');
+        } else {
+            requirements.uppercase.classList.remove('requirement-met');
+            requirements.uppercase.querySelector('i').classList.replace('fa-check-circle', 'fa-circle');
+        }
+
+        // Check lowercase
+        if (/[a-z]/.test(value)) {
+            requirements.lowercase.classList.add('requirement-met');
+            requirements.lowercase.querySelector('i').classList.replace('fa-circle', 'fa-check-circle');
+        } else {
+            requirements.lowercase.classList.remove('requirement-met');
+            requirements.lowercase.querySelector('i').classList.replace('fa-check-circle', 'fa-circle');
+        }
+
+        // Check number
+        if (/[0-9]/.test(value)) {
+            requirements.number.classList.add('requirement-met');
+            requirements.number.querySelector('i').classList.replace('fa-circle', 'fa-check-circle');
+        } else {
+            requirements.number.classList.remove('requirement-met');
+            requirements.number.querySelector('i').classList.replace('fa-check-circle', 'fa-circle');
+        }
+
+        // Check special character
+        if (/[!@#$%^&*]/.test(value)) {
+            requirements.special.classList.add('requirement-met');
+            requirements.special.querySelector('i').classList.replace('fa-circle', 'fa-check-circle');
+        } else {
+            requirements.special.classList.remove('requirement-met');
+            requirements.special.querySelector('i').classList.replace('fa-check-circle', 'fa-circle');
+        }
+    });
+
+    confirmPassword.addEventListener('input', function() {
+        if (this.value === password.value) {
+            this.setCustomValidity('');
+        } else {
+            this.setCustomValidity('Passwords do not match');
+        }
+    });
+
+    async function handleRegister(event) {
+        event.preventDefault();
+        
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        
+        try {
+            // Create user with email and password
+            const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+            const user = userCredential.user;
+            
+            // Update user profile with name
+            await user.updateProfile({
+                displayName: name
+            });
+            
+            // Get the ID token
+            const idToken = await user.getIdToken();
+            
+            // Send the token to your backend
+            const response = await fetch('/api/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ 
+                    idToken,
+                    name
+                }),
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                window.location.href = data.redirect;
+            } else {
+                alert(data.error || 'Registration failed');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert(error.message);
+        }
+        
+        return false;
+    }
+</script>
+{% endblock %} 

@@ -1,0 +1,387 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Video - DeepFake Detection{% endblock %}
+
+{% block additional_css %}
+<style>
+    .upload-section {
+        min-height: calc(100vh - 60px);
+        padding: 2rem 0;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    }
+
+    .upload-card {
+        background: white;
+        border-radius: 1rem;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .upload-header {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+        padding: 2rem;
+        text-align: center;
+        position: relative;
+    }
+
+    .upload-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+        opacity: 0.5;
+    }
+
+    .upload-content {
+        padding: 2rem;
+    }
+
+    .upload-area {
+        border: 2px dashed #dee2e6;
+        border-radius: 1rem;
+        padding: 2rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .upload-area:hover {
+        border-color: var(--primary-color);
+        background-color: #f8f9fa;
+    }
+
+    .upload-area i {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+    }
+
+    .upload-area p {
+        margin-bottom: 0;
+        color: #6c757d;
+    }
+
+    .upload-area.dragover {
+        border-color: var(--primary-color);
+        background-color: #e9ecef;
+    }
+
+    .btn-upload {
+        background: var(--primary-color);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        border: none;
+        width: 100%;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .btn-upload:hover {
+        background: var(--secondary-color);
+        transform: translateY(-2px);
+    }
+
+    .btn-upload:disabled {
+        background: #6c757d;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    #spinner {
+        display: none;
+        text-align: center;
+        margin: 2rem 0;
+    }
+
+    #spinner img {
+        width: 50px;
+        height: 50px;
+    }
+
+    /* Result Styles */
+    .result-section {
+        display: none;
+        text-align: center;
+        padding: 2rem;
+    }
+
+    .result-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+    }
+
+    .result-icon.real {
+        color: #28a745;
+    }
+
+    .result-icon.fake {
+        color: #dc3545;
+    }
+
+    .result-title {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+    }
+
+    .result-confidence {
+        font-size: 1.5rem;
+        color: #6c757d;
+        margin-bottom: 2rem;
+    }
+
+    .confidence-bar {
+        height: 10px;
+        background: #e9ecef;
+        border-radius: 5px;
+        margin: 1rem 0;
+        overflow: hidden;
+    }
+
+    .confidence-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #28a745 0%, #dc3545 100%);
+        transition: width 1s ease-in-out;
+    }
+
+    .result-details {
+        background: #f8f9fa;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .result-details h4 {
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+    }
+
+    .result-actions {
+        margin-top: 2rem;
+    }
+
+    .btn-new-analysis {
+        background: var(--primary-color);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        border: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-new-analysis:hover {
+        background: var(--secondary-color);
+        transform: translateY(-2px);
+        color: white;
+    }
+
+    .video-preview {
+        margin-top: 1rem;
+        display: none;
+    }
+
+    .video-preview video {
+        width: 100%;
+        border-radius: 0.5rem;
+        box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+    }
+
+    .analyze-btn {
+        margin-top: 1rem;
+        display: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="upload-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="upload-card">
+                    <div class="upload-header">
+                        <h2 class="mb-2">Upload Video</h2>
+                        <p class="mb-0">Upload a video to detect if it's a deepfake</p>
+                    </div>
+                    <div class="upload-content">
+                        <!-- Upload Form -->
+                        <div id="uploadForm">
+                            <div class="upload-area" id="dropZone">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <h4>Drag & Drop Video Here</h4>
+                                <p>or</p>
+                                <input type="file" id="videoInput" accept="video/*" style="display: none;">
+                                <button class="btn btn-upload" onclick="document.getElementById('videoInput').click()">
+                                    Choose File
+                                </button>
+                            </div>
+                            <div class="video-preview" id="videoPreview">
+                                <video id="previewPlayer" controls></video>
+                                <button class="btn btn-upload analyze-btn" id="analyzeBtn">
+                                    <i class="fas fa-play me-2"></i>Analyze Video
+                                </button>
+                            </div>
+                            <div id="spinner">
+                                <img src="{{ url_for('static', filename='spinner.gif') }}" alt="Processing...">
+                                <p class="mt-2">Analyzing video...</p>
+                            </div>
+                        </div>
+
+                        <!-- Result Section -->
+                        <div id="resultSection" class="result-section">
+                            <div class="result-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h2 class="result-title"></h2>
+                            <div class="result-confidence"></div>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill"></div>
+                            </div>
+                            <div class="result-details">
+                                <h4>Analysis Details</h4>
+                                <p class="mb-2">Video Name: <span id="videoName"></span></p>
+                                <p class="mb-2">Analysis Time: <span id="analysisTime"></span></p>
+                            </div>
+                            <div class="result-actions">
+                                <a href="/upload" class="btn-new-analysis">
+                                    <i class="fas fa-plus-circle me-2"></i>New Analysis
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const dropZone = document.getElementById('dropZone');
+        const videoInput = document.getElementById('videoInput');
+        const uploadForm = document.getElementById('uploadForm');
+        const spinner = document.getElementById('spinner');
+        const resultSection = document.getElementById('resultSection');
+        const videoPreview = document.getElementById('videoPreview');
+        const previewPlayer = document.getElementById('previewPlayer');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        
+        let currentFile = null;
+
+        // Handle file selection
+        videoInput.addEventListener('change', handleFileSelect);
+        
+        // Handle drag and drop
+        dropZone.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', function() {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', function(e) {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        // Handle analyze button click
+        analyzeBtn.addEventListener('click', function() {
+            if (currentFile) {
+                analyzeVideo(currentFile);
+            }
+        });
+
+        function handleFileSelect(e) {
+            const file = e.target.files[0];
+            if (file) {
+                handleFile(file);
+            }
+        }
+
+        function handleFile(file) {
+            if (!file.type.startsWith('video/')) {
+                alert('Please upload a video file');
+                return;
+            }
+
+            currentFile = file;
+            const url = URL.createObjectURL(file);
+            previewPlayer.src = url;
+            videoPreview.style.display = 'block';
+            analyzeBtn.style.display = 'block';
+        }
+
+        function analyzeVideo(file) {
+            const formData = new FormData();
+            formData.append('video', file);
+
+            // Show spinner and hide preview
+            videoPreview.style.display = 'none';
+            spinner.style.display = 'block';
+
+            fetch('/predict', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Hide spinner
+                spinner.style.display = 'none';
+                
+                // Show result
+                resultSection.style.display = 'block';
+                
+                // Update result content
+                const resultIcon = resultSection.querySelector('.result-icon i');
+                const resultTitle = resultSection.querySelector('.result-title');
+                const resultConfidence = resultSection.querySelector('.result-confidence');
+                const confidenceFill = resultSection.querySelector('.confidence-fill');
+                const videoName = document.getElementById('videoName');
+                const analysisTime = document.getElementById('analysisTime');
+
+                if (data.result === 'REAL') {
+                    resultIcon.className = 'fas fa-check-circle real';
+                    resultTitle.textContent = 'Real Video Detected';
+                } else {
+                    resultIcon.className = 'fas fa-times-circle fake';
+                    resultTitle.textContent = 'Deepfake Detected';
+                }
+
+                const confidence = (data.confidence * 100).toFixed(1);
+                resultConfidence.textContent = `Confidence: ${confidence}%`;
+                confidenceFill.style.width = `${confidence}%`;
+                
+                videoName.textContent = file.name;
+                analysisTime.textContent = new Date().toLocaleString();
+
+                // Animate confidence bar
+                setTimeout(() => {
+                    confidenceFill.style.width = `${confidence}%`;
+                }, 100);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                spinner.style.display = 'none';
+                videoPreview.style.display = 'block';
+                alert('Error analyzing video. Please try again.');
+            });
+        }
+    });
+</script>
+{% endblock %} 
