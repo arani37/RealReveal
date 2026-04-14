@@ -14,6 +14,12 @@
 
 ---
 
+## 🎯 Project Goal  
+
+To build an AI-powered system capable of detecting deepfake videos and preventing misinformation using deep learning techniques.
+
+---
+
 ## 📌 About the Project
 
 RealReveal is a deep learning-based system designed to detect fake (deepfake) videos by analyzing facial patterns using Convolutional Neural Networks (CNN).
