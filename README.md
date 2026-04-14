@@ -1,37 +1,124 @@
-# DeepFake Video Detection
+# 🧠 RealReveal — Deepfake Detection System
 
-This project named as DeepFake Video Detection,used to detect any video is deepfake or not, is a web app whose backend host a pre trained model  and runs in flask. You can run this project on your local machine as well as on cloud very easily.
+🚀 AI-powered web application to detect deepfake videos using CNN and Flask.
 
+<p align="center">
+  <img src="static/hero-illustration.svg" width="400"/>
+</p>
 
+---
 
-# Environment Setup
+![Python](https://img.shields.io/badge/Python-3-blue)
+![Flask](https://img.shields.io/badge/Flask-WebApp-black)
+![Machine Learning](https://img.shields.io/badge/ML-DeepLearning-green)
 
-Make sure Anaconda is installed and launch anaconda prompt and navigate to root directory in the anaconda prompt
+---
 
-create venv
+## 📌 About the Project
 
-```shell
-conda create -n deepfakedetection python=3.10
+RealReveal is a deep learning-based system designed to detect fake (deepfake) videos by analyzing facial patterns using Convolutional Neural Networks (CNN).
+
+It provides a simple web interface where users can upload videos and receive predictions instantly.
+
+---
+
+## ✨ Features
+
+* 🎥 Upload videos for analysis
+* 🧠 Deepfake detection using trained CNN
+* ⚡ Fast prediction system
+* 🌐 Web interface using Flask
+* 📊 Clear result display
+
+---
+
+## 🛠️ Tech Stack
+
+* Python
+* Flask
+* TensorFlow / Keras
+* OpenCV
+* NumPy
+* HTML, CSS, JavaScript
+
+---
+
+## 🧠 How It Works
+
+1. User uploads a video
+2. Frames are extracted using OpenCV
+3. CNN model processes frames
+4. Model predicts real or fake
+5. Results displayed on screen
+
+---
+
+## 📂 Project Structure
+
+```
+RealReveal/
+│── dataset/
+│── model/
+│── notebook/
+│── static/
+│── templates/
+│── uploads/
+│── app.py
+│── requirements.txt
+│── Procfile
 ```
 
-Activate
+---
 
-```shell
-conda activate deepfakedetection 
+## ▶️ How to Run
+
+1. Clone the repository
+
+```bash
+git clone https://github.com/arani37/RealReveal.git
 ```
 
-In order to set your environment up to run the code here, first install all requirements:
+2. Go to project folder
 
-```shell
+```bash
+cd RealReveal
+```
+
+3. Install dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-run the app.py file 
+4. Run application
 
-```shell
+```bash
 python app.py
 ```
 
-Once you see this url - http://127.0.0.1:5000/ in logs, open it in browser.
+---
 
-Now your setup is ready.
+## 📊 Model Details
+
+* Model: CNN (Deep Learning)
+* Input: Video frames
+* Output: Real / Fake classification
+
+---
+
+## 💡 Future Improvements
+
+* Improve accuracy
+* Add live webcam detection
+* Deploy on cloud
+* Optimize performance
+
+---
+
+## 🙌 Author
+
+Created by Arani
+
+---
+
+⭐ If you like this project, give it a star!
